@@ -61,7 +61,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       {!isExiting && (
         <motion.div className="fixed inset-0 z-50 flex items-center justify-center bg-background overflow-hidden" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.5 }} transition={{ duration: 0.6 }}>
           {/* Neon background glow */}
-          <motion.div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.1) 0%, transparent 60%)' }} animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} />
+          <motion.div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.1) 0%, transparent 60%)' }} animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 3, repeat: Infinity }} />
 
           {/* Grid */}
           <div className="absolute inset-0 opacity-10" style={{
@@ -84,7 +84,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
 
           {/* Content */}
           <div className="relative flex flex-col items-center gap-8">
-            <motion.div className="relative" initial={{ scale: 0, opacity: 0, rotateY: -180 }} animate={{ scale: 1, opacity: 1, rotateY: 0 }} transition={{ type: 'spring', stiffness: 150, damping: 15, delay: 0.2 }}>
+            <motion.div className="relative" initial={{ scale: 0, opacity: 0, rotateY: -180 }} animate={{ scale: 1, opacity: 1, rotateY: 0 }} transition={{ type: 'spring', stiffness: 150, damping: 12 }}>
               <motion.div
                 className="relative bg-gradient-to-br from-primary via-accent to-primary p-8 rounded-3xl shadow-2xl"
                 animate={{
@@ -106,7 +106,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
                 GAIN-VESTOR
               </motion.h1>
               <motion.p className="text-sm text-muted-foreground mt-2 tracking-[0.3em] font-mono-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
-                DEMO CRYPTO PORTFOLIO
+                CRYPTO PORTFOLIO
               </motion.p>
             </motion.div>
 
@@ -115,7 +115,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
               <motion.p className="text-center text-xs text-muted-foreground mt-3 font-medium font-mono-code" animate={{ opacity: [0.5, 1, 0.5], letterSpacing: ['0.1em', '0.2em', '0.1em'] }} transition={{ duration: 1.5, repeat: Infinity }}>
                 {progress < 100 ? 'INITIALIZING...' : 'COMPLETE'}
               </motion.p>
-              <motion.p className="text-center text-xs text-primary mt-1 font-bold font-mono-code neon-text" animate={{ textShadow: ['0 0 5px hsl(var(--primary) / 0.5)', '0 0 15px hsl(var(--primary) / 0.8)', '0 0 5px hsl(var(--primary) / 0.5)'] }} transition={{ duration: 1, repeat: Infinity }}>
+              <motion.p className="text-center text-xs text-primary mt-1 font-bold font-mono-code neon-text" animate={{ textShadow: ['0 0 5px hsl(var(--primary) / 0.5)', '0 0 15px hsl(var(--primary) / 0.8)', '0 0 5px hsl(var(--primary) / 0.5)'] }} transition={{ duration: 1.5, repeat: Infinity }}>
                 {Math.round(progress)}%
               </motion.p>
             </motion.div>
