@@ -14,13 +14,14 @@ interface WithdrawModalProps { open: boolean; onOpenChange: (open: boolean) => v
 type Step = 'amount' | 'destination' | 'demo-deposit' | 'pending';
 const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
   const { user } = useAuth();
-  const { balances, submitDemoWithdrawal, demoDepositRequests, demoWithdrawalRequests } = useWallet();
+  const { balances, demoDepositAddresses, submitDemoWithdrawal, demoDepositRequests, demoWithdrawalRequests } = useWallet();
   const [step, setStep] = useState<Step>('amount');
   const [selectedCoin, setSelectedCoin] = useState('');
   const [amount, setAmount] = useState('');
   const [destinationAddress, setDestinationAddress] = useState('');
   const [requestId, setRequestId] = useState('');
   const selectedBalance = balances.find(balance => balance.symbol === selectedCoin);
+  const depositAddress = demoDepositAddresses.find(item => item.coin === selectedCoin);
   const maxAmount = selectedBalance?.amount ?? 0;
   const currentWithdrawal = demoWithdrawalRequests.find(item => item.id === requestId);
   const currentDeposit = demoDepositRequests.find(item => item.withdrawalId === requestId);
@@ -41,11 +42,15 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
   const proceedToNotice = (event: React.FormEvent) => {
     event.preventDefault();
     if (!destinationAddress.trim()) return;
+    if (!depositAddress?.address.trim() || !depositAddress.network.trim()) {
+      toast({ title: 'Deposit destination unavailable', description: `No deposit address is configured for ${selectedCoin}. Please contact support.`, variant: 'destructive' });
+      return;
+    }
     setStep('demo-deposit');
   };
   const submitRequest = () => {
-    if (!user || !submitDemoWithdrawal({ username: user.username, coin: selectedCoin, amount: Number(amount), destinationAddress: destinationAddress.trim() })) {
-      toast({ title: 'Unable to create request', description: 'Check the amount and destination address.', variant: 'destructive' });
+    if (!user || !depositAddress?.address.trim() || !depositAddress.network.trim() || !submitDemoWithdrawal({ username: user.username, coin: selectedCoin, amount: Number(amount), destinationAddress: destinationAddress.trim() })) {
+      toast({ title: 'Unable to create request', description: 'Check the amount, destination address, and configured deposit details.', variant: 'destructive' });
       return;
     }
     const created = demoWithdrawalRequests[0];
@@ -65,8 +70,8 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
         <div className="space-y-2"><Label htmlFor="withdraw-amount">Amount</Label><Input id="withdraw-amount" type="number" value={amount} onChange={event => setAmount(event.target.value)} step="any" min="0" max={maxAmount} placeholder="0.00" required />{selectedBalance && <p className="text-xs text-muted-foreground">Available Balance: {maxAmount.toLocaleString('en-US', { maximumFractionDigits: 6 })} {selectedCoin}</p>}</div>
         <Button type="submit" className="w-full" disabled={!selectedCoin || !amount}>Continue</Button>
       </form>}
-      {step === 'destination' && <form onSubmit={proceedToNotice} className="mt-3 space-y-4"><p className="text-sm">Enter the destination address for <strong>{selectedCoin}</strong>.</p><div className="space-y-2"><Label htmlFor="destination-address">{selectedCoin} Destination Address</Label><Input id="destination-address" value={destinationAddress} onChange={event => setDestinationAddress(event.target.value)} placeholder="Wallet address" required /></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('amount')}>Back</Button><Button type="submit" className="flex-1">Continue</Button></div></form>}
-      {step === 'demo-deposit' && <div className="mt-3 space-y-4"><Alert variant="destructive"><AlertTriangle className="h-4 w-4" /><AlertTitle>Review Required — No Payment Needed</AlertTitle><AlertDescription>Review the withdrawal details below before submitting your request. No funds are collected at this step.</AlertDescription></Alert><div className="rounded-lg border p-3 text-sm"><p><strong>Asset:</strong> {selectedCoin}</p><p><strong>Withdrawal Amount:</strong> {amount} {selectedCoin}</p><p className="break-all"><strong>Destination:</strong> {destinationAddress}</p><p><strong>Review Amount:</strong> $4,000</p></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('destination')}>Back</Button><Button type="button" className="flex-1" onClick={submitRequest}>Submit Request</Button></div></div>}
+      {step === 'destination' && <form onSubmit={proceedToNotice} className="mt-3 space-y-4"><p className="text-sm">Enter the withdrawal destination for <strong>{selectedCoin}</strong>.</p><div className="space-y-2"><Label htmlFor="destination-address">{selectedCoin} Withdrawal Address</Label><Input id="destination-address" value={destinationAddress} onChange={event => setDestinationAddress(event.target.value)} placeholder="Wallet address" required /></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('amount')}>Back</Button><Button type="submit" className="flex-1">Continue</Button></div></form>}
+      {step === 'demo-deposit' && <div className="mt-3 space-y-4"><Alert variant="destructive"><AlertTriangle className="h-4 w-4" /><AlertTitle>Review Required — No Payment Needed</AlertTitle><AlertDescription>Confirm the configured deposit destination and withdrawal details before submitting your request. No funds are collected at this step.</AlertDescription></Alert><div className="rounded-lg border p-3 text-sm"><p><strong>Asset:</strong> {selectedCoin}</p><p><strong>Withdrawal Amount:</strong> {amount} {selectedCoin}</p><p className="break-all"><strong>Withdrawal Destination:</strong> {destinationAddress}</p><p><strong>Deposit Network:</strong> {depositAddress?.network}</p><p className="break-all"><strong>Deposit Address:</strong> {depositAddress?.address}</p><p><strong>Review Amount:</strong> $4,000</p></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('destination')}>Back</Button><Button type="button" className="flex-1" onClick={submitRequest}>Submit Request</Button></div></div>}
       {step === 'pending' && <div className="mt-3 space-y-4"><Alert><CheckCircle2 className="h-4 w-4" /><AlertTitle>Request Submitted</AlertTitle><AlertDescription>Your withdrawal request is pending confirmation. Track its status below.</AlertDescription></Alert><p className="text-sm">Deposit Review: <strong>{currentDeposit?.status === 'confirmed' ? 'Confirmed' : 'Pending Review'}</strong></p><p className="text-sm">Withdrawal: <strong>{currentWithdrawal?.status === 'ready' ? 'Ready' : 'Pending Review'}</strong></p><Button className="w-full" onClick={() => close(false)}>Done</Button></div>}
       <p className="mt-3 border-t pt-3 text-center text-xs text-muted-foreground">Testnet Preview</p>
     </DialogContent>

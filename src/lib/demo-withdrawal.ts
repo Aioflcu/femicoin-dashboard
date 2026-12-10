@@ -43,13 +43,15 @@ export const setJson = (key: string, value: unknown) => {
   localStorage.setItem(key, JSON.stringify(value));
 };
 
-export const getDemoDepositAddresses = () => getJson<DemoDepositAddress[]>(DEMO_DEPOSIT_ADDRESS_KEY, [
-  { coin: 'USDT', network: 'TRC20 Demo', address: 'DEMO ONLY — no real deposit address configured' },
-  { coin: 'BTC', network: 'Bitcoin Demo', address: 'DEMO ONLY — no real deposit address configured' },
-  { coin: 'ETH', network: 'ERC20 Demo', address: 'DEMO ONLY — no real deposit address configured' },
-  { coin: 'BNB', network: 'BEP20 Demo', address: 'DEMO ONLY — no real deposit address configured' },
-  { coin: 'SOL', network: 'Solana Demo', address: 'DEMO ONLY — no real deposit address configured' },
-]);
+export const getDemoDepositAddresses = (): DemoDepositAddress[] =>
+  getJson<DemoDepositAddress[]>(DEMO_DEPOSIT_ADDRESS_KEY, []).filter(entry =>
+    typeof entry?.coin === 'string' &&
+    typeof entry?.network === 'string' &&
+    typeof entry?.address === 'string' &&
+    entry.address.trim().length > 0 &&
+    !/demo only|no real deposit address configured|placeholder/i.test(entry.address) &&
+    !/\bdemo\b/i.test(entry.network)
+  );
 
 export const getDemoDepositRequests = () => getJson<DemoDepositRequest[]>(DEMO_DEPOSIT_KEY, []);
 export const getDemoWithdrawalRequests = () => getJson<DemoWithdrawalRequest[]>(DEMO_WITHDRAWAL_KEY, []);
