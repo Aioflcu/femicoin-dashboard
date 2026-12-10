@@ -5,7 +5,7 @@ import Login from './Login';
 import SplashScreen from '@/components/SplashScreen';
 
 const Index = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, role } = useAuth();
   const navigate = useNavigate();
   const [showSplash, setShowSplash] = useState(() => {
     const hasSeenSplash = sessionStorage.getItem('gv_splash_shown');
@@ -14,9 +14,9 @@ const Index = () => {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/dashboard');
+      navigate(role === 'admin' ? '/admin' : '/dashboard');
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, role]);
 
   const handleSplashComplete = () => {
     sessionStorage.setItem('gv_splash_shown', 'true');

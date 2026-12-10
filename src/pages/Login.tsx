@@ -22,11 +22,11 @@ const Login = () => {
     }
     setIsLoading(true);
     await new Promise(r => setTimeout(r, 800));
-    const success = login(username, password);
+    const role = login(username, password);
     setIsLoading(false);
-    if (success) {
+    if (role) {
       toast({ title: 'Welcome back', description: `Logged in as ${username}` });
-      navigate('/dashboard');
+      navigate(role === 'admin' ? '/admin' : '/dashboard');
     } else {
       toast({ title: 'Login failed', description: 'Invalid credentials', variant: 'destructive' });
     }

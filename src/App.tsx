@@ -20,6 +20,7 @@ import About from "./pages/About";
 import FAQ from "./pages/FAQ";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
+import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ const App = () => (
                         <Route path="/" element={<Index />} />
                         <Route path="/index" element={<Index />} />
                         <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/admin" element={<Admin />} />
                         <Route path="/coin/:coinId" element={<CoinDetail />} />
                         <Route path="/portfolio" element={<Portfolio />} />
                         <Route path="/profile" element={<Profile />} />
