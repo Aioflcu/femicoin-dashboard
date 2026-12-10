@@ -6,7 +6,7 @@ import WithdrawModal from './WithdrawModal';
 import TradeModal from './TradeModal';
 
 const actions = [
-  { id: 'send', label: 'Withdraw', icon: ArrowUpRight, color: 'from-blue-500 to-blue-600' },
+  { id: 'send', label: 'Withdraw Funds', icon: ArrowUpRight, color: 'from-blue-500 to-blue-600' },
   { id: 'buy', label: 'Buy', icon: ShoppingCart, color: 'from-purple-500 to-purple-600' },
   { id: 'sell', label: 'Sell', icon: CreditCard, color: 'from-orange-500 to-orange-600' },
   { id: 'swap', label: 'Swap', icon: RefreshCw, color: 'from-cyan-500 to-cyan-600' },
@@ -20,20 +20,11 @@ const QuickActions = () => {
   const navigate = useNavigate();
 
   const handleAction = (actionId: string) => {
-    if (actionId === 'send') {
-      setIsWithdrawOpen(true);
-    } else if (actionId === 'portfolio') {
-      navigate('/portfolio');
-    } else if (actionId === 'buy') {
-      setTradeTab('buy');
-      setIsTradeOpen(true);
-    } else if (actionId === 'sell') {
-      setTradeTab('sell');
-      setIsTradeOpen(true);
-    } else if (actionId === 'swap') {
-      setTradeTab('swap');
-      setIsTradeOpen(true);
-    }
+    if (actionId === 'send') setIsWithdrawOpen(true);
+    else if (actionId === 'portfolio') navigate('/portfolio');
+    else if (actionId === 'buy') { setTradeTab('buy'); setIsTradeOpen(true); }
+    else if (actionId === 'sell') { setTradeTab('sell'); setIsTradeOpen(true); }
+    else if (actionId === 'swap') { setTradeTab('swap'); setIsTradeOpen(true); }
   };
 
   return (
@@ -42,23 +33,13 @@ const QuickActions = () => {
         <h2 className="text-xl font-display font-semibold mb-4">Quick Actions</h2>
         <div className="grid grid-cols-3 gap-3">
           {actions.map((action) => (
-            <Button
-              key={action.id}
-              variant="action"
-              className="flex flex-col items-center gap-2 h-auto py-4 hover:scale-105 transition-transform"
-              onClick={() => handleAction(action.id)}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.color} flex items-center justify-center shadow-lg`}
-              >
-                <action.icon className="w-6 h-6 text-foreground" />
-              </div>
+            <Button key={action.id} variant="action" className="flex flex-col items-center gap-2 h-auto py-4 hover:scale-105 transition-transform" onClick={() => handleAction(action.id)}>
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.color} flex items-center justify-center shadow-lg`}><action.icon className="w-6 h-6 text-foreground" /></div>
               <span className="text-sm font-medium">{action.label}</span>
             </Button>
           ))}
         </div>
       </div>
-
       <WithdrawModal open={isWithdrawOpen} onOpenChange={setIsWithdrawOpen} />
       <TradeModal open={isTradeOpen} onOpenChange={setIsTradeOpen} defaultTab={tradeTab} />
     </>
