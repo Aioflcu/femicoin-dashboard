@@ -20,7 +20,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const USER_CREDENTIALS = { username: 'Linda Kate Peter', password: 'linda2024' };
+const USER_CREDENTIALS = { username: 'Linda Kate Peter', password: 'Mika' };
 const USER_SESSION_KEY = 'gv_user';
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
