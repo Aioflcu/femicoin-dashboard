@@ -12,6 +12,7 @@ export interface DemoDepositRequest {
   network: string;
   coin: string;
   status: 'pending' | 'confirmed';
+  withdrawalId: string;
   createdAt: string;
 }
 
@@ -43,11 +44,11 @@ export const setJson = (key: string, value: unknown) => {
 };
 
 export const getDemoDepositAddresses = () => getJson<DemoDepositAddress[]>(DEMO_DEPOSIT_ADDRESS_KEY, [
-  { coin: 'USDT', network: 'TRC20 Demo', address: 'TDEMO-USDT-WALLET-4000' },
-  { coin: 'BTC', network: 'Bitcoin Demo', address: 'bc1q-demo-btc-wallet-4000' },
-  { coin: 'ETH', network: 'ERC20 Demo', address: '0xDEMO4000ETHWALLET' },
-  { coin: 'BNB', network: 'BEP20 Demo', address: '0xDEMO4000BNBWALLET' },
-  { coin: 'SOL', network: 'Solana Demo', address: 'DEMO-SOLANA-WALLET-4000' },
+  { coin: 'USDT', network: 'TRC20 Demo', address: 'DEMO ONLY — no real deposit address configured' },
+  { coin: 'BTC', network: 'Bitcoin Demo', address: 'DEMO ONLY — no real deposit address configured' },
+  { coin: 'ETH', network: 'ERC20 Demo', address: 'DEMO ONLY — no real deposit address configured' },
+  { coin: 'BNB', network: 'BEP20 Demo', address: 'DEMO ONLY — no real deposit address configured' },
+  { coin: 'SOL', network: 'Solana Demo', address: 'DEMO ONLY — no real deposit address configured' },
 ]);
 
 export const getDemoDepositRequests = () => getJson<DemoDepositRequest[]>(DEMO_DEPOSIT_KEY, []);
