@@ -30,7 +30,7 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
     onOpenChange(nextOpen);
   };
   const proceedToAddress = (event: React.FormEvent) => {
-    event.preventEvent();
+    event.preventDefault();
     const parsedAmount = Number(amount);
     if (!selectedBalance || !Number.isFinite(parsedAmount) || parsedAmount <= 0 || parsedAmount > maxAmount) {
       toast({ title: 'Invalid amount', description: 'Choose an amount within your available balance.', variant: 'destructive' });
