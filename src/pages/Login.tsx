@@ -78,7 +78,7 @@ const Login = () => {
           </p>
         </div>
 
-        <p className="text-sm text-muted-foreground text-center mb-5"> Tradr Wisely.</p>
+        <p className="text-sm text-muted-foreground text-center mb-5">Trade wisely.</p>
 
         {/* Login Card */}
         <div className="glass-card rounded-2xl p-6 space-y-5" style={{ boxShadow: '0 0 40px hsl(var(--primary) / 0.05)' }}>
