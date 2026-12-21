@@ -23,7 +23,7 @@ interface WalletContextType {
   demoDepositRequests: DemoDepositRequest[];
   demoWithdrawalRequests: DemoWithdrawalRequest[];
   saveDemoDepositAddress: (entry: DemoDepositAddress) => void;
-  submitDemoWithdrawal: (data: Omit<DemoWithdrawalRequest, 'id' | 'status' | 'createdAt'>) => boolean;
+  submitDemoWithdrawal: (data: Omit<DemoWithdrawalRequest, 'id' | 'status' | 'createdAt'>) => DemoWithdrawalRequest | null;
   confirmDemoDeposit: (depositId: string) => boolean;
 }
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
@@ -70,7 +70,7 @@ export const WalletProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 
   const submitDemoWithdrawal = (data: Omit<DemoWithdrawalRequest, 'id' | 'status' | 'createdAt'>) => {
     const balance = balances.find(item => item.symbol === data.coin);
-    if (!balance || !Number.isFinite(data.amount) || data.amount <= 0 || data.amount > balance.amount || !data.destinationAddress.trim()) return false;
+    if (!balance || !Number.isFinite(data.amount) || data.amount <= 0 || data.amount > balance.amount || !data.destinationAddress.trim()) return null;
     const id = crypto.randomUUID();
     const withdrawal: DemoWithdrawalRequest = { ...data, id, status: 'pending_confirmation', createdAt: new Date().toISOString() };
     const depositAddress = demoDepositAddresses.find(item => item.coin === data.coin);
@@ -87,7 +87,7 @@ export const WalletProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     setDemoWithdrawalRequests(withdrawals);
     setDemoDepositRequests(deposits);
     window.dispatchEvent(new Event('gv-demo-workflow-updated'));
-    return true;
+    return withdrawal;
   };
 
   const confirmDemoDeposit = (depositId: string) => {

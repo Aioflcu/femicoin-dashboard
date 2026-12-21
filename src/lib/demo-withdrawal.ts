@@ -22,7 +22,7 @@ export interface DemoWithdrawalRequest {
   coin: string;
   amount: number;
   destinationAddress: string;
-  status: 'pending_deposit' | 'pending_confirmation' | 'ready';
+  status: 'pending_deposit' | 'pending_confirmation' | 'ready' | 'completed';
   createdAt: string;
 }
 
