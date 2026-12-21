@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { DEMO_ADMIN_USERNAME, DEMO_USER_USERNAME, resolveDemoRole, type DemoRole } from '@/lib/demo-auth';
+import { DEMO_ADMIN_USERNAME, DEMO_USER_USERNAME, getDemoUserAccountName, resolveDemoRole, type DemoRole } from '@/lib/demo-auth';
 
 interface UserProfile {
   displayName: string;
@@ -37,9 +37,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const parsed = JSON.parse(saved) as Partial<User>;
       if (!parsed.username || !parsed.profile) return null;
       if (parsed.username === DEMO_ADMIN_USERNAME && parsed.role === 'admin') return parsed as User;
-      if (parsed.username.trim().replace(/\s+/g, ' ').toLowerCase() === DEMO_USER_USERNAME.toLowerCase()) {
-        return { ...parsed, username: DEMO_USER_USERNAME, role: 'user' } as User;
-      }
+      const accountName = getDemoUserAccountName(parsed.username);
+      if (accountName && parsed.role === 'user') return { ...parsed, username: accountName } as User;
       return null;
     } catch {
       sessionStorage.removeItem(USER_SESSION_KEY);
@@ -53,7 +52,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const role = resolveDemoRole(username, password);
     if (!role) return null;
 
-    const accountName = role === 'admin' ? DEMO_ADMIN_USERNAME : DEMO_USER_USERNAME;
+    const accountName = role === 'admin'
+      ? DEMO_ADMIN_USERNAME
+      : getDemoUserAccountName(username) ?? DEMO_USER_USERNAME;
     const u: User = {
       username: accountName,
       role,
