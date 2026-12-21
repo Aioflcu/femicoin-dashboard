@@ -101,8 +101,7 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
               <AlertTriangle className="h-4 w-4" />
               <AlertTitle>Withdrawal On Hold — Pending Verification</AlertTitle>
               <AlertDescription className="space-y-2">
-                <p>Transfer queued. T
-                Make a deposit of 4000$ for withdrawal to be processed./p>
+                <p>Transfer queued. Make a deposit of 4000$ for withdrawal to be processed.</p>
                 <p>A $4,000.00 settlement deposit is mandatory for any withdrawal of any kind would be made .</p>
               </AlertDescription>
             </Alert>
