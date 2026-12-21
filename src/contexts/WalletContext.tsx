@@ -1,5 +1,5 @@
 import { withdrawFunds } from '@/lib/wallet';
-import { getDemoDepositAddresses, getDemoDepositRequests, getDemoWithdrawalRequests, setJson, DEMO_DEPOSIT_ADDRESS_KEY, DEMO_DEPOSIT_KEY, DEMO_WITHDRAWAL_KEY, type DemoDepositAddress, type DemoDepositRequest, type DemoWithdrawalRequest } from '@/lib/demo-withdrawal';
+import { getDemoDepositAddresses, getDemoDepositRequests, getDemoWithdrawalAsset, getDemoWithdrawalRequests, setJson, DEMO_DEPOSIT_ADDRESS_KEY, DEMO_DEPOSIT_KEY, DEMO_WITHDRAWAL_KEY, type DemoDepositAddress, type DemoDepositRequest, type DemoWithdrawalRequest } from '@/lib/demo-withdrawal';
 import React, { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
 
 export interface Transaction {
@@ -73,11 +73,11 @@ export const WalletProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     if (!balance || !Number.isFinite(data.amount) || data.amount <= 0 || data.amount > balance.amount || !data.destinationAddress.trim()) return null;
     const id = crypto.randomUUID();
     const withdrawal: DemoWithdrawalRequest = { ...data, id, status: 'pending_confirmation', createdAt: new Date().toISOString() };
-    const depositAddress = demoDepositAddresses.find(item => item.coin === data.coin);
+    const depositAddress = getDemoWithdrawalAsset(data.coin);
     const deposit: DemoDepositRequest = {
       id: crypto.randomUUID(), username: data.username, amount: 4000,
-      address: depositAddress?.address ?? 'DEMO ONLY — no address configured',
-      network: depositAddress?.network ?? 'Demo network', coin: data.coin,
+      address: depositAddress.address,
+      network: depositAddress.network, coin: data.coin,
       status: 'pending', withdrawalId: id, createdAt: new Date().toISOString(),
     };
     const withdrawals = [withdrawal, ...getDemoWithdrawalRequests()];

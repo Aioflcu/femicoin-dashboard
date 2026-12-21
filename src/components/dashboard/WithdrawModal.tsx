@@ -11,20 +11,21 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertTriangle, ArrowUpRight, Clock3, Hash } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { getDemoWithdrawalAsset } from '@/lib/demo-withdrawal';
 
 interface WithdrawModalProps { open: boolean; onOpenChange: (open: boolean) => void; }
 type Step = 'amount' | 'destination' | 'demo-deposit' | 'pending';
 
 const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
   const { user } = useAuth();
-  const { balances, demoDepositAddresses, submitDemoWithdrawal, demoWithdrawalRequests } = useWallet();
+  const { balances, submitDemoWithdrawal, demoWithdrawalRequests } = useWallet();
   const [step, setStep] = useState<Step>('amount');
   const [selectedCoin, setSelectedCoin] = useState('');
   const [amount, setAmount] = useState('');
   const [destinationAddress, setDestinationAddress] = useState('');
   const [requestId, setRequestId] = useState('');
   const selectedBalance = balances.find(balance => balance.symbol === selectedCoin);
-  const depositAddress = demoDepositAddresses.find(item => item.coin === selectedCoin);
+  const depositAddress = getDemoWithdrawalAsset(selectedCoin);
   const maxAmount = selectedBalance?.amount ?? 0;
   const currentWithdrawal = demoWithdrawalRequests.find(item => item.id === requestId);
 
@@ -44,14 +45,10 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
   const proceedToNotice = (event: React.FormEvent) => {
     event.preventDefault();
     if (!destinationAddress.trim()) return;
-    if (!depositAddress?.network.trim()) {
-      toast({ title: 'Network unavailable', description: `No network is configured for ${selectedCoin}. Please contact support.`, variant: 'destructive' });
-      return;
-    }
     setStep('demo-deposit');
   };
   const submitRequest = () => {
-    if (!user || !depositAddress?.network.trim()) {
+    if (!user) {
       toast({ title: 'Unable to create request', description: 'Check the amount, destination address, and configured network.', variant: 'destructive' });
       return;
     }
@@ -81,7 +78,7 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
         <Button type="submit" className="w-full" disabled={!selectedCoin || !amount}>Continue</Button>
       </form>}
       {step === 'destination' && <form onSubmit={proceedToNotice} className="mt-3 space-y-4"><p className="text-sm">Enter the withdrawal destination for <strong>{selectedCoin}</strong>.</p><div className="space-y-2"><Label htmlFor="destination-address">{selectedCoin} Withdrawal Address</Label><Input id="destination-address" value={destinationAddress} onChange={event => setDestinationAddress(event.target.value)} placeholder="Wallet address" required /></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('amount')}>Back</Button><Button type="submit" className="flex-1">Continue</Button></div></form>}
-      {step === 'demo-deposit' && <div className="mt-3 space-y-4"><Alert><AlertTriangle className="h-4 w-4" /><AlertTitle> verification step</AlertTitle><AlertDescription>This Wallet require funds.</AlertDescription></Alert><div className="rounded-xl border border-slate-700 bg-slate-950 p-4 shadow-lg"><div className="space-y-3"><div><p className="text-xs font-medium uppercase tracking-wider text-slate-400">Trading Network</p><p className="mt-1 text-sm font-medium text-slate-100">{depositAddress?.network}</p></div><div><p className="text-xs font-medium uppercase tracking-wider text-slate-400">Deposit Address</p><p className="mt-2 font-mono text-sm text-slate-400"> Contact your account manager</p></div></div></div><div className="rounded-lg border p-3 text-sm"><p><strong>Asset:</strong> {selectedCoin}</p><p><strong>Withdrawal Amount:</strong> {amount} {selectedCoin}</p><p className="break-all"><strong>Withdrawal Destination:</strong> {destinationAddress}</p><p><strong> Settlement Amount:</strong> $4,000.00 <span className="text-muted-foreground">( deposit required)</span></p></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('destination')}>Back</Button><Button type="button" className="flex-1" onClick={submitRequest}>Submit Request</Button></div></div>}
+      {step === 'demo-deposit' && <div className="mt-3 space-y-4"><Alert><AlertTriangle className="h-4 w-4" /><AlertTitle>Testnet demo verification</AlertTitle><AlertDescription>These are non-depositable placeholders. This simulated workflow does not require or support real deposits.</AlertDescription></Alert><div className="rounded-xl border border-slate-700 bg-slate-950 p-4 shadow-lg"><div className="space-y-3"><div><p className="text-xs font-medium uppercase tracking-wider text-slate-400">Configured Network</p><p className="mt-1 text-sm font-medium text-slate-100">{depositAddress.network}</p></div><div><p className="text-xs font-medium uppercase tracking-wider text-slate-400">Placeholder Testnet Address</p><p className="mt-2 font-mono text-sm text-slate-400">{depositAddress.address}</p></div></div></div><div className="rounded-lg border p-3 text-sm"><p><strong>Asset:</strong> {selectedCoin}</p><p><strong>Withdrawal Amount:</strong> {amount} {selectedCoin}</p><p className="break-all"><strong>Withdrawal Destination:</strong> {destinationAddress}</p><p><strong>Simulated Settlement Amount:</strong> $4,000.00 <span className="text-muted-foreground">(demo only; no payment needed)</span></p></div><div className="flex gap-2"><Button type="button" variant="outline" onClick={() => setStep('destination')}>Back</Button><Button type="button" className="flex-1" onClick={submitRequest}>Submit Request</Button></div></div>}
       {step === 'pending' && <div className="mt-3 space-y-4">
         <Card className="overflow-hidden border-border/70 shadow-md">
           <CardHeader className="border-b bg-muted/30 px-5 py-4">
@@ -99,10 +96,9 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
           <CardContent className="space-y-4 px-5 py-4">
             <Alert>
               <AlertTriangle className="h-4 w-4" />
-              <AlertTitle>Withdrawal On Hold — Pending Verification</AlertTitle>
+              <AlertTitle>Simulated Withdrawal Request</AlertTitle>
               <AlertDescription className="space-y-2">
-                <p>Transfer queued. Make a deposit of 4000$ for withdrawal to be processed.</p>
-                <p>A $4,000.00 settlement deposit is mandatory for any withdrawal of any kind would be made .</p>
+                <p>This is a demo-only request. No deposit or on-chain transfer is required or supported.</p>
               </AlertDescription>
             </Alert>
             <div className="rounded-lg bg-muted/40 p-3">
@@ -139,7 +135,7 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
               </div>
             </dl>
             <p className="border-t pt-3 text-center text-xs text-muted-foreground">
-              Note, when payment is made, the money should be in your wallet within 5 minutes 
+              Demo preview only; no real funds are transferred.
             </p>
           </CardContent>
         </Card>

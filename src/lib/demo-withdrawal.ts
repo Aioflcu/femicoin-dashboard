@@ -4,6 +4,23 @@ export interface DemoDepositAddress {
   address: string;
 }
 
+const demoAddress = (coin: string) => `TESTNET PLACEHOLDER - ${coin} address is not depositable`;
+
+export const DEMO_WITHDRAWAL_ASSETS: Record<string, DemoDepositAddress> = {
+  BTC: { coin: 'BTC', network: 'Bitcoin Mainnet', address: demoAddress('BTC') },
+  ETH: { coin: 'ETH', network: 'Ethereum Mainnet', address: demoAddress('ETH') },
+  USDT: { coin: 'USDT', network: 'TRC20 / ERC20', address: demoAddress('USDT') },
+  BNB: { coin: 'BNB', network: 'BNB Smart Chain', address: demoAddress('BNB') },
+  SOL: { coin: 'SOL', network: 'Solana Mainnet', address: demoAddress('SOL') },
+};
+
+export const getDemoWithdrawalAsset = (coin: string): DemoDepositAddress =>
+  DEMO_WITHDRAWAL_ASSETS[coin] ?? {
+    coin,
+    network: 'Demo Testnet',
+    address: demoAddress(coin),
+  };
+
 export interface DemoDepositRequest {
   id: string;
   username: string;
