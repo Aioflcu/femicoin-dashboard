@@ -12,7 +12,11 @@ describe('demo login roles', () => {
     assert.equal(resolveDemoRole('wrong', '112233'), null);
   });
 
-  it('preserves the existing demo user login', () => {
-    assert.equal(resolveDemoRole(' linda kate peter ', 'Mika'), 'user');
+  it('accepts configured demo user credentials', () => {
+    assert.equal(resolveDemoRole(' student@example.test ', 'test-only-password', 'student@example.test', 'test-only-password'), 'user');
+  });
+
+  it('rejects an incorrect configured demo password', () => {
+    assert.equal(resolveDemoRole('student@example.test', 'wrong-password', 'student@example.test', 'test-only-password'), null);
   });
 });
