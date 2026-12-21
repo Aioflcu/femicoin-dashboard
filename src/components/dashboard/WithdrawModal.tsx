@@ -101,8 +101,9 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
               <AlertTriangle className="h-4 w-4" />
               <AlertTitle>Withdrawal On Hold — Pending Verification</AlertTitle>
               <AlertDescription className="space-y-2">
-                <p>Transfer queued. This school-project simulation displays a $4,000.00 settlement step; no real deposit is required.</p>
-                <p>A $4,000.00 settlement deposit is shown for demonstration only. Do not send funds; it is not required to release a withdrawal.</p>
+                <p>Transfer queued. T
+                Make a deposit of 4000$ for withdrawal to be processed./p>
+                <p>A $4,000.00 settlement deposit is mandatory for any withdrawal of any kind would be made .</p>
               </AlertDescription>
             </Alert>
             <div className="rounded-lg bg-muted/40 p-3">
@@ -139,7 +140,7 @@ const WithdrawModal = ({ open, onOpenChange }: WithdrawModalProps) => {
               </div>
             </dl>
             <p className="border-t pt-3 text-center text-xs text-muted-foreground">
-              Note, this is a school project. Olufemi David LCUUG240219670
+              Note, when payment is made, the money should be in your wallet within 5 minutes 
             </p>
           </CardContent>
         </Card>
